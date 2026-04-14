@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: stg_activities
+    description: |
+      "This staging model serves as a consolidated view of activities in the Pipedrive system.
+      We only perform deduplication in this model, ensuring that we have a clean and accurate representation of activities
+      without any transformations or calculations. A unique key is also created to ensure that each activity record is uniquely identifiable, 
+      which is crucial for maintaining data integrity and enabling accurate analysis in downstream models."
+
+    columns:
+      - name: pk_activity_deal
+        description: "Unique key for each activity record, created by concatenating the activity_id and deal_id fields."
+        data_type: varchar(32)
+        tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+
+      - name: activity_id
+        data_type: integer
+        description: "Unique identifier for the activity record."
+        tests:
+          - not_null:
+              config:
+                severity: warn
+      
+      - name: activity_type
+        data_type: varchar(255)
+        description: "Type of activity (e.g., call, email, meeting)."
+      
+      - name: assigned_user
+        data_type: integer
+        description: "Identifier for the user to whom the activity is assigned."
+
+      - name: deal_id
+        data_type: integer
+        description: "Identifier for the deal associated with the activity."
+      
+      - name: done
+        data_type: boolean
+        description: "Boolean indicating whether the activity has been completed."
+      
+      - name: due_to
+        data_type: timestamp
+        description: "Date and time when the activity is scheduled to be completed. This is a naive timestamp without timezone information."
+      
+      - name: loaded_at
+        data_type: timestamp
+        description: "Date and time when the activity record was last."
+      
+      - name: dbt_invocation_id
+        data_type: varchar(36)
+        description: "Identifier for the dbt invocation that created or updated this record. This field is used for tracking and debugging purposes."

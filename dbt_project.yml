@@ -31,6 +31,34 @@ clean-targets:         # directories to be removed by `dbt clean`
 # files using the `{{ config(...) }}` macro.
 models:
   enpal_assessment_project:
-    # Config indicated by + and applies to all files under models/example/
-    +schema: pipedrive_analytics
-    +materialized: table
+    # Deduplicated raw data from source, minimal transformations, initial dq checks and type casts.
+    staging:
+      +schema: staging
+      +materialized: view
+      +contract:
+        enforced: true
+
+    # Intermediate models, typically with more complex transformations, aggregations, and calculations.
+    intermediate:
+      +schema: intermediate
+      +materialized: table
+      +contract:
+        enforced: true
+    
+    # Mart models, typically with business logic, ready for analysis and reporting.
+    marts:
+      +schema: marts
+      +materialized: view
+      +contract:
+        enforced: true
+    
+    reports:
+      +schema: reports
+      +materialized: view
+      +contract:
+        enforced: true
+
+    monitoring:
+      +schema: monitoring
+      +materialized: view
+    

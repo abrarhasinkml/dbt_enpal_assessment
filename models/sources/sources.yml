@@ -1,0 +1,99 @@
+version: 2
+
+sources:
+  - name: postgres_public
+    description: "This schema contains all the tables that are created when data moves from the raw data source into the data warehouse."
+    database: postgres
+    schema: public
+    tables:
+      - name: activity
+        description: |
+          "Activities in the Pipedrive system refer to actions that can be taken to move a deal forward. These can include tasks such as
+           making a phone call, sending an email, scheduling a meeting, or any other action that helps to progress a deal to completion.
+           Activities are typically associated with specific deals and can be used to track the history of interactions and engagements
+          with prospects and customers."
+        columns:
+          - name: activity_id
+            description: "Unique identifier for the activity record."
+          - name: type
+            description: "Type of activity (e.g., call, email, meeting)."
+          - name: assigned_to_user
+            description: "Identifier for the user to whom the activity is assigned."
+          - name: deal_id
+            description: "Identifier for the deal associated with the activity."
+          - name: done
+            description: "Boolean indicating whether the activity has been completed."
+          - name: due_to
+            description: "Date and time when the activity is scheduled to be completed."
+      
+      - name: activity_type
+        description: |
+          "Activity types in the Pipedrive system refer to the different categories or classifications of activities that can be performed to advance a deal. 
+          These types help users organize and manage their tasks effectively. The source serves as a mapping of the various activity types available in the system,
+          allowing users to categorize their actions and track their progress in a structured manner. "
+        columns:
+          - name: id
+            description: "Unique identifier for the activity type record."
+          - name: name
+            description: "Name of the activity type (e.g., call, email, meeting)."
+          - name: active
+            description: "Boolean indicating whether the activity type is currently active and available for use in the system."
+          - name: type
+            description: "This is the primary key that links to the 'type' column in the 'activity' table."
+
+      - name: deal_changes
+        description: |
+          "Deal changes in the Pipedrive system refer to the modifications or updates made to a deal's information over time. 
+          These changes can include updates to the deal's stage, value, expected close date, or any other relevant details. 
+          The source serves as a record of all the changes that have occurred to a deal, allowing users to track the history
+          of modifications and understand how a deal has evolved throughout its lifecycle."
+        columns:
+          - name: deal_id
+            description: "Unique identifier for the deal change record."
+          - name: change_time
+            description: "Date and time when the change was made to the deal. This field is reported without timezone."
+          - name: change_field_key
+            description: "Key representing the specific field that was changed (e.g., stage, value)."
+          - name: new_value
+            description: "The new value of the field after the change was made. This field can contain various data types depending on the field that was changed (e.g., string, number, timestamp)."
+      
+      - name: fields
+        description: |
+          "Fields in the Pipedrive system refer to the various attributes or properties that can be associated with different entities such as deals, contacts, organizations, etc. 
+          These fields allow users to store and manage specific information relevant to their sales processes."
+        columns:
+          - name: id
+            description: "Unique identifier for the field record."
+          - name: field_key
+            description: "Key representing the specific field (e.g., add_time, user_id, stage_id, lost_reason)."
+          - name: name
+            description: "Name of the field that provides a human-readable label for the field key."
+          - name: field_value_option
+            description: "This column contains the possible options for the field value. It is mainly used for fields that have predefined options, such as dropdowns or multi-select fields. 
+                          The field_value_option column can contain a JSON array of options, where each option includes a key and a value."
+      
+      - name: stages
+        description: |
+          "Stages in the Pipedrive system refer to the different phases or steps that a deal goes through in the sales pipeline. 
+          Each stage represents a specific point in the sales process, such as 'Lead', 'Qualified', 'Proposal', 'Negotiation', and 'Closed'. 
+          The source serves as a mapping of the various stages available in the system, allowing users to track the progress of their deals and manage their sales pipeline effectively."
+        columns:
+          - name: stage_id
+            description: "Unique identifier for the stage record."
+          - name: stage_name
+            description: "Name of the stage that provides a human-readable label for the stage (e.g., Lead, Qualified, Proposal)."
+      
+      - name: users
+        description: |
+          "Users in the Pipedrive system refer to the individuals who have access to the platform and can perform various actions such as managing deals, contacts, organizations, and activities. 
+          Each user has a unique identifier and can be assigned specific roles and permissions within the system.
+          The source serves as a record of all the users in the Pipedrive system, allowing for effective user management and tracking of user-related activities."
+        columns:
+          - name: id
+            description: "Unique identifier for the user record."
+          - name: name
+            description: "Name of the user that provides a human-readable label for the user (e.g., John Doe)."
+          - name: email
+            description: "Email address of the user, which can be used for communication and identification purposes within the system."
+          - name: modified
+            description: "Date and time when the user's information was last modified. This field is reported without timezone."
