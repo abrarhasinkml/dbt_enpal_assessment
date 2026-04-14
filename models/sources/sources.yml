@@ -26,7 +26,7 @@ sources:
           - name: due_to
             description: "Date and time when the activity is scheduled to be completed."
       
-      - name: activity_type
+      - name: activity_types
         description: |
           "Activity types in the Pipedrive system refer to the different categories or classifications of activities that can be performed to advance a deal. 
           These types help users organize and manage their tasks effectively. The source serves as a mapping of the various activity types available in the system,
@@ -52,7 +52,7 @@ sources:
             description: "Unique identifier for the deal change record."
           - name: change_time
             description: "Date and time when the change was made to the deal. This field is reported without timezone."
-          - name: change_field_key
+          - name: changed_field_key
             description: "Key representing the specific field that was changed (e.g., stage, value)."
           - name: new_value
             description: "The new value of the field after the change was made. This field can contain various data types depending on the field that was changed (e.g., string, number, timestamp)."

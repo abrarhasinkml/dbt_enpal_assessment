@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_activity_types
+    description: |
+      "This staging model serves as a consolidated view of activity types in the Pipedrive system.
+      Since the model already has a unique identifier for each activity type record,
+      we do not need to create an additional unique key in this case.
+
+    columns:
+      - name: activity_type_id
+        data_type: integer
+        description: "Unique identifier for the activity type record."
+        tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      
+      - name: activity_type_name
+        data_type: varchar(255)
+        description: "Name of the activity type (e.g., call, email, meeting)."
+
+      - name: active
+        data_type: boolean
+        description: "Boolean indicating whether the activity type is currently active and available for use in the system."
+
+      - name: type
+        data_type: varchar(255)
+        description: "This column is 1:1 with the id of this table's primary key that links to the 'type' column in the 'activity' table."
+
+      - name: loaded_at
+        data_type: timestamp
+        description: "Date and time when the activity record was last."
+      
+      - name: dbt_invocation_id
+        data_type: varchar(36)
+        description: "Identifier for the dbt invocation that created or updated this record. This field is used for tracking and debugging purposes."

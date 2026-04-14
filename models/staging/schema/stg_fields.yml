@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: stg_fields
+    description: |
+      "This staging model serves as a consolidated view of fields in the system. We 
+      unnest the jsonb array to extract the different field id and labels that is tied
+      to each field. We create a new hash for the primary key for our uniqueness test in the model."
+
+    columns:
+      - name: pk_field_value
+        data_type: varchar(36)
+        description: "Surrogate key for the field record."
+        tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      
+      - name: field_id
+        data_type: int
+        description: "Unique identifier for the field record."
+
+      - name: field_key
+        data_type: varchar(255)
+        description: "Key for the field."
+
+      - name: name
+        data_type: varchar(255)
+        description: "Name of the field."
+
+      - name: field_value_id
+        data_type: varchar(36)
+        description: "Unique identifier for the field value record."
+
+      - name: field_value_label
+        data_type: varchar(255)
+        description: "Name of the user."
+
+      - name: loaded_at
+        data_type: timestamp
+        description: "Date and time when the activity record was last."
+      
+      - name: dbt_invocation_id
+        data_type: varchar(36)
+        description: "Identifier for the dbt invocation that created or updated this record. This field is used for tracking and debugging purposes."

@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_deal_changes
+    description: |
+      "This staging model serves as a consolidated view of deal changes in the system. It captures the history of changes made to deals,
+      including what field changed and at what time the change occurred. We create a new hash for the primary key for our uniqueness test
+      in the model."
+    
+    columns:
+      - name: pk_deal_change
+        data_type: varchar(36)
+        description: "Surrogate key for the deal change record."
+        tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+
+      - name: deal_id
+        data_type: integer
+        description: "Unique identifier for the deal record."
+      
+      - name: change_time
+        data_type: timestamp
+        description: "Time when the change occurred."
+
+      - name: changed_field_key
+        data_type: varchar(255)
+        description: "Key of the field that was changed. This is a foreign key to the field_key column in fields source."
+
+      - name: new_value
+        data_type: varchar(255)
+        description: "The new value of the changed field."
+  
+      - name: loaded_at
+        data_type: timestamp
+        description: "Date and time when the activity record was last."
+      
+      - name: dbt_invocation_id
+        data_type: varchar(36)
+        description: "Identifier for the dbt invocation that created or updated this record. This field is used for tracking and debugging purposes."
