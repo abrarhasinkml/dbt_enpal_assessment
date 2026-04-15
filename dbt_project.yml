@@ -46,9 +46,9 @@ models:
         enforced: true
     
     # Mart models, typically with business logic, ready for analysis and reporting.
-    marts:
-      +schema: marts
-      +materialized: view
+    mart:
+      +schema: mart
+      +materialized: table
       +contract:
         enforced: true
     
