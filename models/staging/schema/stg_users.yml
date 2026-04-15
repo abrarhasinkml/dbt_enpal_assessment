@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_users
+    description: |
+      "This staging model serves as a consolidated view of users in the system."
+    
+    columns:
+      - name: user_id
+        data_type: integer
+        description: "Unique identifier for the user record."
+        tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      
+      - name: user_name
+        data_type: varchar(255)
+        description: "Name of the user."
+
+      - name: user_email
+        data_type: varchar(255)
+        description: "Email address of the user."
+
+      - name: user_modified
+        data_type: timestamp
+        description: "Date and time when the user record was last modified."
+  
+      - name: loaded_at
+        data_type: timestamp
+        description: "Date and time when the activity record was last."
+      
+      - name: dbt_invocation_id
+        data_type: varchar(36)
+        description: "Identifier for the dbt invocation that created or updated this record. This field is used for tracking and debugging purposes."

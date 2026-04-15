@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: stg_stages
+    description: |
+      "This staging model serves as a consolidated view of stages in the system. 
+      It captures the identifier and the name of each stage in the system."
+    
+    columns:
+      - name: stage_id
+        data_type: int
+        description: "Primary key for the stage record."
+        tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+      
+      - name: stage_name
+        data_type: varchar(255)
+        description: "Name of the stage."
+
+      - name: loaded_at
+        data_type: timestamp
+        description: "Date and time when the activity record was last."
+      
+      - name: dbt_invocation_id
+        data_type: varchar(36)
+        description: "Identifier for the dbt invocation that created or updated this record. This field is used for tracking and debugging purposes."

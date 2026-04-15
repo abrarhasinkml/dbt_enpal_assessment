@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: int_deal_changes_stages
+    description: |
+      This model is the base model capturing both deal creations and stage transitions in the Pipedrive system. It serves as a foundational layer for analyzing deal progression and understanding the dynamics of deal stages over time.
+      By combining information about when deals are created and when they transition between stages, this model enables us to track the lifecycle of deals and identify patterns in deal movement through the sales pipeline.
+      
+      Decision 1: In pipedrive a lead is generated whenever a deal is created, this is synonymous to what we see in the add_time stage already. Therefore to stay true to the documentation source we treat the add_time stage as our lead generation
+      stage (stage_id = 1). This means lead generation (stage 1 in the source data is omitted in the model.)
+
+      Decision 2: The second decision is to take the first deal creation timestamp as stage 1, because each deal can have multiple add_time entries. This means that the deal was probably created and then moved back to the 
+      archive and later progressed again. By taking the first add_time timestamp, we capture the initial creation of the deal, which is a critical event in the deal lifecycle. This approach allows us to analyze the time it
+      takes for deals to progress through the stages from their initial creation, providing insights into the sales process and potential bottlenecks.
+
+    columns:
+      - name: pk_deal_stage_change
+        description: "Unique key for each deal stage change record, created by concatenating the deal_id and stage_id fields."
+        data_type: varchar(32)
+        tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+
+      - name: deal_id
+        data_type: integer
+        description: "Identifier for the deal associated with the stage change."
+        tests:
+          - not_null:
+              config:
+                severity: warn
+      
+      - name: stage_id
+        data_type: integer
+        description: "Identifier for the stage to which the deal has transitioned."
+        tests:
+          - not_null:
+              config:
+                severity: warn
+
+      - name: stage_name
+        data_type: varchar(255)
+        description: "Name of the stage to which the deal has transitioned."
+      
+      - name: stage_entered_at
+        data_type: timestamp
+        description: "Date and time when the deal entered the stage."
+
+      - name: entry_month
+        data_type: date
+        description: "Month when the deal entered the stage."
+
+      - name: change_type
+        data_type: varchar(100)
+        description: "Type of change that occurred, such as 'deal_created' for new deals or 'stage_transition' for stage changes."
+        
+      - name: loaded_at
+        data_type: timestamp
+        description: "Date and time when the activity record was last."
+      
+      - name: dbt_run_id
+        data_type: varchar(36)
+        description: "Identifier for the dbt invocation that created or updated this record. This field is used for tracking and debugging purposes."
