@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: int_activity_meeting_calls
+    description: |
+      This model captures activities happening within a Pipedrive process. Since our downstream is mainly concerned with meetings and calls, we have filtered the activities to only include those that are relevant to these two types. 
+      This model serves as a foundational layer for analyzing the interactions and communications that occur during the sales process, specifically focusing on meetings and calls.
+
+      Decision 1: Since a valid Sales Call 1 and Sales Call 2 can happen after certain stages in the deal lifecycle, we create some validation steps to filter out any noise.
+
+      Decision 2: Between valid stage windows, there can be multiple meetings and calls, for which we assume the first interaction to be the first step in the funnel.
+    
+    columns:
+      - name: pk_call_event
+        description: "Unique key for each call event record, created by concatenating the deal_id and activity_id fields."
+        data_type: varchar(32)
+        tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null:
+              config:
+                severity: warn
+
+      - name: deal_id
+        data_type: integer
+        description: "Identifier for the deal associated with the stage change."
+        tests:
+          - not_null:
+              config:
+                severity: warn
+      
+      - name: activity_id
+        data_type: integer
+        description: "Unique identifier for the activity record."
+        tests:
+          - not_null:
+              config:
+                severity: warn
+      
+      - name: stage_id
+        data_type: numeric
+        description: "Identifier for the stage to which the deal has transitioned."
+        tests:
+          - not_null:
+              config:
+                severity: warn
+
+      - name: stage_name
+        data_type: varchar(255)
+        description: "Name of the stage to which the deal has transitioned."
+      
+      - name: stage_entered_at
+        data_type: timestamp
+        description: "Date and time when the deal entered the stage."
+
+      - name: entry_month
+        data_type: date
+        description: "Month when the deal entered the stage."
+
+      - name: is_done
+        data_type: boolean
+        description: "Indicates whether the activity is done."
+
+      - name: loaded_at
+        data_type: timestamp
+        description: "Date and time when the activity record was last."
+      
+      - name: dbt_run_id
+        data_type: varchar(36)
+        description: "Identifier for the dbt invocation that created or updated this record. This field is used for tracking and debugging purposes."
