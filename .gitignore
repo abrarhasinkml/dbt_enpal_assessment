@@ -1,5 +1,8 @@
+target
+target/*
 logs/
 ./logs/
 target/
 ./target/
 dbt_internal_packages/
+dbt_packages/

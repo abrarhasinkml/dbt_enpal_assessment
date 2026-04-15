@@ -37,7 +37,7 @@ models:
 
       - name: field_value_label
         data_type: varchar(255)
-        description: "Name of the user."
+        description: "Label for the field value. The mapping of the field value id to field value label is also present in the stages source, but in this model, we get more labels for lost reasons which is why we keep this column."
 
       - name: loaded_at
         data_type: timestamp
